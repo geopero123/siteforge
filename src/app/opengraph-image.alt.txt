@@ -1,0 +1,1 @@
+SiteForge: find what breaks before your users do. A blueprint of a web page and phone with numbered findings such as a committed Stripe secret key and content overflowing the viewport.
