@@ -3317,6 +3317,21 @@ body {
 .hero-checks svg {
   color: var(--ok);
 }
+.hero-sample {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 18px;
+  color: var(--accent);
+  font: 500 12px var(--font-mono);
+  letter-spacing: 0.02em;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--accent-line);
+}
+.hero-sample:hover {
+  text-decoration-color: currentColor;
+}
 
 /* ---------- Inspection drawing ---------- */
 .drawing {

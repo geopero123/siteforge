@@ -1,10 +1,10 @@
-// Fixture workspace for the local UI preview. Never loaded by the production app.
+// Fixture workspace for the local UI preview and the public /demo sample report.
 import {
   findingSchema,
   score,
   scoreScope,
   type Finding,
-} from "../../src/lib/audit/schema";
+} from "../audit/schema";
 
 export const user = {
   id: "8d5f2c1e-4b7a-4c39-9a51-2f0e6d3b7c10",

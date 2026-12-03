@@ -12,7 +12,7 @@ import {
   X,
 } from "lucide-react";
 import type { StoredIssue, Snapshot } from "./audit-types";
-import { StatusBadge, categoryLabel } from "./ui";
+import { Outbound, StatusBadge, categoryLabel } from "./ui";
 
 function DiffView({ patch, name }: { patch: string; name: string }) {
   const [copied, setCopied] = useState(false);
@@ -76,6 +76,7 @@ export function IssueDetail({
   setStatus,
   rerun,
   busy,
+  demo = false,
 }: {
   issue: StoredIssue;
   screenshots: Snapshot["screenshots"];
@@ -83,6 +84,7 @@ export function IssueDetail({
   setStatus: (s: StoredIssue["status"]) => void;
   rerun: () => void;
   busy: boolean;
+  demo?: boolean;
 }) {
   const f = issue.data;
   const sourceFinding = f.url.startsWith("https://github.com/");
@@ -145,10 +147,12 @@ export function IssueDetail({
                   ? `${f.viewport.width} × ${f.viewport.height}`
                   : "All viewports"}
             </span>
-            <a href={f.url} target="_blank" rel="noreferrer">
-              {sourceFinding ? "Open on GitHub" : "Open page"}{" "}
-              <ExternalLink size={12} />
-            </a>
+            {!demo && (
+              <a href={f.url} target="_blank" rel="noreferrer">
+                {sourceFinding ? "Open on GitHub" : "Open page"}{" "}
+                <ExternalLink size={12} />
+              </a>
+            )}
           </div>
           <p>{f.description}</p>
 
@@ -183,16 +187,17 @@ export function IssueDetail({
                   </>
                 );
                 return sourceFinding ? (
-                  <a
+                  <Outbound
                     key={s.path}
                     className="source-link"
                     href={f.url}
-                    target="_blank"
-                    rel="noreferrer"
+                    plain={demo}
                   >
                     {body}
-                    <ExternalLink size={13} style={{ marginLeft: "auto" }} />
-                  </a>
+                    {!demo && (
+                      <ExternalLink size={13} style={{ marginLeft: "auto" }} />
+                    )}
+                  </Outbound>
                 ) : (
                   <div key={s.path} className="source-link">
                     {body}
@@ -252,11 +257,13 @@ export function IssueDetail({
             {issue.status === "ignored" ? "Reopen" : "Ignore"}
           </button>
           <button disabled={busy} className="button ghost" onClick={rerun}>
-            <RefreshCw size={14} /> Recheck with a new scan
+            <RefreshCw size={14} />{" "}
+            {demo ? "Audit your own site" : "Recheck with a new scan"}
           </button>
           <small>
-            A recheck scans the same targets again. Compare the new report
-            before marking this resolved.
+            {demo
+              ? "This is a sample report, so status changes aren’t saved. Sign in to run real audits."
+              : "A recheck scans the same targets again. Compare the new report before marking this resolved."}
           </small>
         </div>
       </aside>

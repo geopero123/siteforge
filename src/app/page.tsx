@@ -76,6 +76,7 @@ export default function Landing() {
             <a href="#how-it-works">How it works</a>
             <a href="#features">Features</a>
             <a href="#pricing">Pricing</a>
+            <Link href="/demo">Sample report</Link>
             <Link href="/login">Sign in</Link>
             <Link className="button small primary" href="/dashboard">
               Open workspace
@@ -123,6 +124,9 @@ export default function Landing() {
                 <Check size={14} /> From $2 per audit
               </li>
             </ul>
+            <Link className="hero-sample" href="/demo">
+              Open a sample report, no sign-in <ArrowRight size={14} />
+            </Link>
           </div>
           <InspectionDrawing />
         </section>
@@ -270,9 +274,14 @@ export default function Landing() {
               Sign in with email or GitHub and run your first audit in minutes.
             </p>
           </div>
-          <Link className="button primary large" href="/dashboard/new">
-            <Sparkles size={16} /> Start an audit <ArrowRight size={16} />
-          </Link>
+          <div className="page-actions">
+            <Link className="button large" href="/demo">
+              See a sample report
+            </Link>
+            <Link className="button primary large" href="/dashboard/new">
+              <Sparkles size={16} /> Start an audit <ArrowRight size={16} />
+            </Link>
+          </div>
         </section>
 
         <footer className="landing-footer">
@@ -280,6 +289,7 @@ export default function Landing() {
           <nav aria-label="Footer">
             <a href="#features">Features</a>
             <a href="#pricing">Pricing</a>
+            <Link href="/demo">Sample report</Link>
             <Link href="/login">Sign in</Link>
           </nav>
           <span>Observe → Measure → Explain → Improve</span>

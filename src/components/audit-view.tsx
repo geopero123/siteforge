@@ -37,6 +37,7 @@ import { LiveBrowser } from "./live-browser";
 import {
   CountUp,
   GithubMark,
+  Outbound,
   ScoreRing,
   StatusBadge,
   categoryLabel,
@@ -48,9 +49,11 @@ import {
 
 const statusOrder = { open: 0, resolved: 1, ignored: 2 };
 
-export function AuditView({ id }: { id: string }) {
+// `demo` renders a fixed sample report: nothing is fetched or saved, status
+// changes stay in the page, and actions that need an account lead to sign-in.
+export function AuditView({ id, demo }: { id: string; demo?: Snapshot }) {
   const router = useRouter();
-  const [data, setData] = useState<Snapshot | null>(null),
+  const [data, setData] = useState<Snapshot | null>(demo ?? null),
     [error, setError] = useState(""),
     [search, setSearch] = useState(""),
     [severity, setSeverity] = useState(""),
@@ -73,6 +76,7 @@ export function AuditView({ id }: { id: string }) {
     }
   }, [id]);
   useEffect(() => {
+    if (demo) return;
     const initial = setTimeout(() => void refresh(), 0);
     const timer = setInterval(() => {
       if (polling.current) void refresh();
@@ -81,7 +85,7 @@ export function AuditView({ id }: { id: string }) {
       clearTimeout(initial);
       clearInterval(timer);
     };
-  }, [refresh]);
+  }, [refresh, demo]);
   useEffect(() => {
     if (!selected) return;
     const listener = (e: KeyboardEvent) => {
@@ -98,6 +102,7 @@ export function AuditView({ id }: { id: string }) {
   }, [selected]);
   async function rerun() {
     if (!data) return;
+    if (demo) return router.push("/login");
     setBusy(true);
     try {
       const r = await fetch("/api/audits", {
@@ -122,6 +127,16 @@ export function AuditView({ id }: { id: string }) {
     }
   }
   async function setStatus(issue: StoredIssue, next: StoredIssue["status"]) {
+    if (demo)
+      return setData(
+        (d) =>
+          d && {
+            ...d,
+            issues: d.issues.map((i) =>
+              i.id === issue.id ? { ...i, status: next } : i,
+            ),
+          },
+      );
     setBusy(true);
     try {
       const r = await fetch("/api/issues/" + issue.id, {
@@ -215,37 +230,34 @@ export function AuditView({ id }: { id: string }) {
           </h1>
           <div className="chips">
             {audit.url && (
-              <a
-                className="chip"
-                href={audit.url}
-                target="_blank"
-                rel="noreferrer"
-              >
+              <Outbound className="chip" href={audit.url} plain={!!demo}>
                 <Globe size={13} />
                 {audit.url.replace(/^https?:\/\//, "")}
-              </a>
+              </Outbound>
             )}
             {repoName && (
-              <a
+              <Outbound
                 className="chip"
                 href={"https://github.com/" + repoName}
-                target="_blank"
-                rel="noreferrer"
+                plain={!!demo}
               >
                 <GithubMark size={12} />
                 {audit.repository}
-              </a>
+              </Outbound>
             )}
           </div>
         </div>
         <div className="page-actions">
-          <Link
-            className="button"
-            href={"/dashboard/projects/" + audit.project_id}
-          >
-            <History size={15} /> Project history
-          </Link>
-          {!running && (
+          {/* The sample report's own header carries the sign-in action. */}
+          {!demo && (
+            <Link
+              className="button"
+              href={"/dashboard/projects/" + audit.project_id}
+            >
+              <History size={15} /> Project history
+            </Link>
+          )}
+          {!running && !demo && (
             <button
               className="button primary"
               disabled={busy}
@@ -425,7 +437,12 @@ export function AuditView({ id }: { id: string }) {
                   <p className="score-note">
                     Severity × confidence deductions, averaged over{" "}
                     {scope.length} categories.{" "}
-                    <Link href="/dashboard/settings">How scoring works</Link>.
+                    {!demo && (
+                      <>
+                        <Link href="/dashboard/settings">How scoring works</Link>
+                        .{" "}
+                      </>
+                    )}
                     Review coverage before reading too much into it.
                   </p>
                 </div>
@@ -442,7 +459,7 @@ export function AuditView({ id }: { id: string }) {
                     <h2>
                       <Code2 size={16} /> Repository scan
                     </h2>
-                    <a
+                    <Outbound
                       className="chip mono"
                       href={
                         "https://github.com/" +
@@ -451,14 +468,13 @@ export function AuditView({ id }: { id: string }) {
                           ? "/commit/" + audit.report.repository.commit
                           : "")
                       }
-                      target="_blank"
-                      rel="noreferrer"
+                      plain={!!demo}
                     >
                       <GithubMark size={12} />
                       {audit.report.repository.branch}
                       {audit.report.repository.commit &&
                         " @ " + audit.report.repository.commit.slice(0, 7)}
-                    </a>
+                    </Outbound>
                   </div>
                   <div className="repo-stats">
                     <div>
@@ -786,6 +802,7 @@ export function AuditView({ id }: { id: string }) {
           setStatus={(s) => void setStatus(issue, s)}
           rerun={() => void rerun()}
           busy={busy}
+          demo={!!demo}
         />
       )}
     </>

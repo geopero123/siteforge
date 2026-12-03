@@ -4,7 +4,7 @@
 import { mkdirSync } from "node:fs";
 import { chromium, type Page } from "playwright";
 import { startPreview } from "./preview/start";
-import { ids } from "./preview/fixtures";
+import { ids } from "../src/lib/demo/fixtures";
 
 const preview = await startPreview({
   appPort: Number(process.env.UI_TEST_APP_PORT) || 3200,

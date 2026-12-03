@@ -1,6 +1,6 @@
 // Renders a fictional storefront in Chromium so fixture audits show real captures.
 import { chromium } from "playwright";
-import { ids, shot } from "./fixtures";
+import { ids, shot } from "../../src/lib/demo/fixtures";
 
 const page = (body: string) => `<!doctype html><html lang="en"><head>
 <meta name="viewport" content="width=device-width, initial-scale=1">

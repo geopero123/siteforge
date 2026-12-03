@@ -1,4 +1,26 @@
-import type { CSSProperties, SVGProps } from "react";
+import type { CSSProperties, ReactNode, SVGProps } from "react";
+
+// A link that opens in a new tab; plain text in the sample report, whose
+// fictional sites and repositories do not exist.
+export function Outbound({
+  href,
+  plain,
+  className,
+  children,
+}: {
+  href: string;
+  plain?: boolean;
+  className?: string;
+  children: ReactNode;
+}) {
+  return plain ? (
+    <span className={className}>{children}</span>
+  ) : (
+    <a className={className} href={href} target="_blank" rel="noreferrer">
+      {children}
+    </a>
+  );
+}
 
 // Counts up to `value` on first render; screen readers read the final value.
 export function CountUp({ value, from = 0 }: { value: number; from?: number }) {

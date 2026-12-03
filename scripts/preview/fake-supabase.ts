@@ -2,7 +2,7 @@
 // web app calls, so every page can be previewed and tested without a project.
 // Never loaded by the production app.
 import { createServer, type IncomingMessage } from "node:http";
-import * as fixtures from "./fixtures";
+import * as fixtures from "../../src/lib/demo/fixtures";
 
 type Row = Record<string, unknown>;
 
