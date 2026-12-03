@@ -1,6 +1,9 @@
+import type { Metadata } from "next";
 import { Footprints, ShieldBan, Target } from "lucide-react";
 import { pageSession } from "@/lib/supabase/server";
 import { AuditForm } from "@/components/audit-form";
+export const metadata: Metadata = { title: "Missions" };
+
 export default async function Missions() {
   const session = await pageSession();
   if (!session) return null;

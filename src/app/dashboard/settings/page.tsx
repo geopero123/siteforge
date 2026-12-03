@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import {
   CircleCheck,
   CircleDashed,
@@ -8,6 +9,8 @@ import {
 import { supabasePublicKey } from "@/lib/supabase/config";
 import { pageSession } from "@/lib/supabase/server";
 import { severities } from "@/lib/audit/schema";
+export const metadata: Metadata = { title: "Settings" };
+
 export default async function Settings() {
   const session = await pageSession();
   if (!session) return null;

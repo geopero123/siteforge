@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { CalendarClock, CircleCheck, Coins, Info, Ticket } from "lucide-react";
 import { pageSession } from "@/lib/supabase/server";
 import { billingStatus } from "@/lib/billing/status";
@@ -5,6 +6,8 @@ import { BillingActions } from "@/components/billing-actions";
 import { Pricing } from "@/components/pricing";
 import { CountUp } from "@/components/ui";
 import Link from "next/link";
+
+export const metadata: Metadata = { title: "Tests & billing" };
 
 export default async function Billing({
   searchParams,

@@ -1,5 +1,8 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Brand } from "@/components/brand";
+export const metadata: Metadata = { title: "Page not found" };
+
 export default function NotFound() {
   return (
     <main className="not-found">

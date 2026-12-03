@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { FileDiff, KeyRound, MonitorSmartphone, Sparkles } from "lucide-react";
 import { pageSession } from "@/lib/supabase/server";
 import { AuditForm } from "@/components/audit-form";
@@ -24,6 +25,8 @@ const stages = [
     text: "Every finding links to its page or file and line, with a suggested fix and, where possible, a downloadable patch.",
   },
 ];
+
+export const metadata: Metadata = { title: "New audit" };
 
 export default async function NewAudit({
   searchParams,

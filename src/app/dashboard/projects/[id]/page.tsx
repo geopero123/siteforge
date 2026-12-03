@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight, Globe, History, Plus, ScanLine } from "lucide-react";
@@ -10,6 +11,8 @@ import {
   relativeTime,
   scoreTone,
 } from "@/components/ui";
+export const metadata: Metadata = { title: "Project" };
+
 export default async function Project({
   params,
 }: {

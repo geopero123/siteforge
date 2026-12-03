@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   Activity,
@@ -18,6 +19,8 @@ import {
   relativeTime,
   scoreTone,
 } from "@/components/ui";
+export const metadata: Metadata = { title: "Overview" };
+
 export default async function Dashboard() {
   const session = await pageSession();
   if (!session) return null;

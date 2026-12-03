@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, FolderPlus, Globe } from "lucide-react";
 import { pageSession } from "@/lib/supabase/server";
 import { ProjectForm } from "@/components/project-form";
 import { GithubMark, relativeTime } from "@/components/ui";
+export const metadata: Metadata = { title: "Projects" };
+
 export default async function Projects() {
   const session = await pageSession();
   if (!session) return null;
