@@ -253,7 +253,12 @@ export default function Landing() {
                 <span className="address">src/components/PromoBanner.tsx</span>
               </div>
               <div className="diff" style={{ border: 0, borderRadius: 0 }}>
-                <div className="diff-lines">
+                <div
+                  className="diff-lines"
+                  tabIndex={0}
+                  role="region"
+                  aria-label="Example patch for PromoBanner.tsx"
+                >
                   {examplePatch.map(([kind, line], index) => (
                     <div key={index} className={kind || undefined}>
                       {line}

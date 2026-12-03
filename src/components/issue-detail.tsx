@@ -45,7 +45,13 @@ function DiffView({ patch, name }: { patch: string; name: string }) {
           <Download size={13} /> Download .patch
         </button>
       </div>
-      <div className="diff-lines">
+      {/* Long lines scroll sideways, so keyboard users must be able to focus it. */}
+      <div
+        className="diff-lines"
+        tabIndex={0}
+        role="region"
+        aria-label={`Patch ${name}`}
+      >
         {patch.split("\n").map((line, index) => (
           <div
             key={index}
