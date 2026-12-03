@@ -1,8 +1,20 @@
 "use client";
 import { useState } from "react";
+import { isAuthApiError } from "@supabase/supabase-js";
 import { Mail, MailCheck } from "lucide-react";
 import { browserDb } from "@/lib/supabase/client";
 import { GithubMark } from "./ui";
+
+// Supabase's own wording for refused sign-in emails reads like a server fault.
+function emailError(error: unknown) {
+  if (isAuthApiError(error)) {
+    if (error.code === "email_address_not_authorized")
+      return "We can’t send sign-in links to this address yet. Continue with GitHub instead.";
+    if (error.code === "over_email_send_rate_limit")
+      return "Too many sign-in emails were sent recently. Try again in a few minutes, or continue with GitHub.";
+  }
+  return error instanceof Error ? error.message : "Please try again.";
+}
 export function LoginForm() {
   const [email, setEmail] = useState(""),
     [message, setMessage] = useState(""),
@@ -49,7 +61,7 @@ export function LoginForm() {
             setSent(true);
             setMessage(`Check ${email} for a secure sign-in link.`);
           } catch (e) {
-            setMessage((e as Error).message);
+            setMessage(emailError(e));
           } finally {
             setBusy(false);
           }
