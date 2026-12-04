@@ -1,6 +1,18 @@
+import { useSyncExternalStore } from "react";
 import { Check, LoaderCircle, AlertTriangle, X } from "lucide-react";
 import type { Snapshot } from "./audit-types";
+
+const noSubscribe = () => () => {};
+
 export function Activity({ events }: { events: Snapshot["events"] }) {
+  // Times are shown in the reader's own time zone, which the server can't
+  // know, so they are left out of the server render (the /demo page) and
+  // filled in once the page is running in the browser.
+  const inBrowser = useSyncExternalStore(
+    noSubscribe,
+    () => true,
+    () => false,
+  );
   return (
     <div className="activity">
       {events.map((e) => (
@@ -20,7 +32,7 @@ export function Activity({ events }: { events: Snapshot["events"] }) {
             <header>
               <strong>{e.agent}</strong>
               <time dateTime={e.created_at}>
-                {new Date(e.created_at).toLocaleTimeString()}
+                {inBrowser ? new Date(e.created_at).toLocaleTimeString() : ""}
               </time>
             </header>
             <p>{e.message}</p>
