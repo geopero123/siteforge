@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Info } from "lucide-react";
-import { Brand } from "@/components/brand";
+import {
+  MarketingFooter,
+  MarketingHeader,
+} from "@/components/marketing-chrome";
 import { AuditView } from "@/components/audit-view";
 import { demoSnapshot } from "@/lib/demo/report";
 
@@ -16,19 +18,7 @@ export default function Demo() {
   const snapshot = demoSnapshot();
   return (
     <div className="marketing">
-      <header className="topbar">
-        <div className="topbar-inner">
-          <Brand />
-          <nav aria-label="Main">
-            <Link href="/#features">Features</Link>
-            <Link href="/#pricing">Pricing</Link>
-            <Link href="/login">Sign in</Link>
-            <Link className="button small primary" href="/login">
-              Audit your own site
-            </Link>
-          </nav>
-        </div>
-      </header>
+      <MarketingHeader cta={{ href: "/login", label: "Audit your own site" }} />
       <main className="main">
         <div className="alert info">
           <Info size={16} />
@@ -40,6 +30,9 @@ export default function Demo() {
         </div>
         <AuditView id={snapshot.audit.id} demo={snapshot} />
       </main>
+      <div className="landing">
+        <MarketingFooter />
+      </div>
     </div>
   );
 }

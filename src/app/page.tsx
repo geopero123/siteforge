@@ -11,7 +11,11 @@ import {
   Sparkles,
   Target,
 } from "lucide-react";
-import { Brand } from "@/components/brand";
+import {
+  MarketingFooter,
+  MarketingHeader,
+} from "@/components/marketing-chrome";
+import { Comparison, Faq } from "@/components/landing-sections";
 import { UrlEntry } from "@/components/url-entry";
 import { Pricing } from "@/components/pricing";
 import { InspectionDrawing } from "@/components/inspection-drawing";
@@ -69,21 +73,7 @@ const examplePatch: Array<[string, string]> = [
 export default function Landing() {
   return (
     <div className="marketing">
-      <header className="topbar">
-        <div className="topbar-inner">
-          <Brand />
-          <nav aria-label="Main">
-            <a href="#how-it-works">How it works</a>
-            <a href="#features">Features</a>
-            <a href="#pricing">Pricing</a>
-            <Link href="/demo">Sample report</Link>
-            <Link href="/login">Sign in</Link>
-            <Link className="button small primary" href="/dashboard">
-              Open workspace
-            </Link>
-          </nav>
-        </div>
-      </header>
+      <MarketingHeader />
       <main className="landing">
         <section className="hero">
           <div className="hero-copy">
@@ -272,6 +262,10 @@ export default function Landing() {
 
         <Pricing />
 
+        <Comparison />
+
+        <Faq />
+
         <section className="cta-band reveal">
           <div>
             <h2>Ship your next release with fewer surprises.</h2>
@@ -289,16 +283,7 @@ export default function Landing() {
           </div>
         </section>
 
-        <footer className="landing-footer">
-          <Brand />
-          <nav aria-label="Footer">
-            <a href="#features">Features</a>
-            <a href="#pricing">Pricing</a>
-            <Link href="/demo">Sample report</Link>
-            <Link href="/login">Sign in</Link>
-          </nav>
-          <span>Observe → Measure → Explain → Improve</span>
-        </footer>
+        <MarketingFooter />
       </main>
     </div>
   );

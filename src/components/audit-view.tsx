@@ -11,6 +11,7 @@ import {
   CircleAlert,
   ClipboardList,
   Code2,
+  FileDown,
   FileText,
   Globe,
   History,
@@ -34,6 +35,7 @@ import {
 import { Activity } from "./audit-activity";
 import { IssueDetail } from "./issue-detail";
 import { LiveBrowser } from "./live-browser";
+import { ReportPrint, printReport } from "./report-print";
 import {
   CountUp,
   GithubMark,
@@ -248,6 +250,11 @@ export function AuditView({ id, demo }: { id: string; demo?: Snapshot }) {
           </div>
         </div>
         <div className="page-actions">
+          {!running && audit.report && (
+            <button className="button" onClick={() => printReport(data)}>
+              <FileDown size={15} /> Download PDF
+            </button>
+          )}
           {/* The sample report's own header carries the sign-in action. */}
           {!demo && (
             <Link
@@ -439,7 +446,9 @@ export function AuditView({ id, demo }: { id: string; demo?: Snapshot }) {
                     {scope.length} categories.{" "}
                     {!demo && (
                       <>
-                        <Link href="/dashboard/settings">How scoring works</Link>
+                        <Link href="/dashboard/settings">
+                          How scoring works
+                        </Link>
                         .{" "}
                       </>
                     )}
@@ -804,6 +813,9 @@ export function AuditView({ id, demo }: { id: string; demo?: Snapshot }) {
           busy={busy}
           demo={!!demo}
         />
+      )}
+      {!running && audit.report && (
+        <ReportPrint data={data} score={currentScore} scope={scope} />
       )}
     </>
   );
