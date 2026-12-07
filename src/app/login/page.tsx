@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { CircleAlert } from "lucide-react";
 import { Brand } from "@/components/brand";
 import { LoginForm } from "@/components/login-form";
@@ -23,6 +24,11 @@ export default async function Login({
             </div>
           )}
           <LoginForm />
+          <p className="auth-legal">
+            By continuing you agree to the{" "}
+            <Link href="/terms">Terms of Service</Link> and{" "}
+            <Link href="/privacy">Privacy Policy</Link>.
+          </p>
         </div>
       </main>
       <aside className="auth-aside" aria-hidden>
