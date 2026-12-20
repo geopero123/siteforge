@@ -6,6 +6,7 @@ import {
 } from "@/lib/audit/cloud-worker";
 import { requireUser } from "@/lib/supabase/server";
 import { apiError } from "@/lib/api";
+import { reportEmailEnabled } from "@/lib/email/report";
 export async function GET(
   _request: Request,
   { params }: { params: Promise<{ id: string }> },
@@ -51,6 +52,7 @@ export async function GET(
       {
         audit,
         workerError,
+        emailEnabled: reportEmailEnabled(),
         issues: issues.data,
         events: events.data,
         screenshots: shots,

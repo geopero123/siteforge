@@ -7,7 +7,7 @@ export const site = {
   builderUrl: "https://madebygio.dev",
   githubUrl: "https://github.com/geopero123",
   // Update whenever the Privacy Policy, Terms or Refund Policy change.
-  policiesUpdated: "7 December 2026",
+  policiesUpdated: "20 December 2026",
 } as const;
 
 export const contactHref = `mailto:${site.contactEmail}`;
