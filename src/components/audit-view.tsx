@@ -16,6 +16,7 @@ import {
   Globe,
   History,
   LoaderCircle,
+  Mail,
   RefreshCw,
   Search,
   Sparkles,
@@ -63,7 +64,9 @@ export function AuditView({ id, demo }: { id: string; demo?: Snapshot }) {
     [page, setPage] = useState(""),
     [status, setStatusFilter] = useState(""),
     [selected, setSelected] = useState<string | null>(null),
-    [busy, setBusy] = useState(false);
+    [busy, setBusy] = useState(false),
+    [emailState, setEmailState] = useState<"idle" | "sending">("idle"),
+    [emailNote, setEmailNote] = useState("");
   const polling = useRef(true);
   const refresh = useCallback(async () => {
     try {
@@ -127,6 +130,20 @@ export function AuditView({ id, demo }: { id: string; demo?: Snapshot }) {
       setError((e as Error).message);
       setBusy(false);
     }
+  }
+  async function emailReport() {
+    setEmailState("sending");
+    setEmailNote("");
+    try {
+      const r = await fetch("/api/audits/" + id + "/email", { method: "POST" });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error);
+      setEmailNote("Report sent to " + d.sentTo);
+      setError("");
+    } catch (e) {
+      setError((e as Error).message);
+    }
+    setEmailState("idle");
   }
   async function setStatus(issue: StoredIssue, next: StoredIssue["status"]) {
     if (demo)
@@ -255,6 +272,16 @@ export function AuditView({ id, demo }: { id: string; demo?: Snapshot }) {
               <FileDown size={15} /> Download PDF
             </button>
           )}
+          {!running && !demo && audit.report && data.emailEnabled && (
+            <button
+              className="button"
+              disabled={emailState === "sending"}
+              onClick={() => void emailReport()}
+            >
+              <Mail size={15} />{" "}
+              {emailState === "sending" ? "Sending…" : "Email me this report"}
+            </button>
+          )}
           {/* The sample report's own header carries the sign-in action. */}
           {!demo && (
             <Link
@@ -279,6 +306,12 @@ export function AuditView({ id, demo }: { id: string; demo?: Snapshot }) {
         <div role="alert" className="alert error">
           <CircleAlert size={16} />
           <div>{error}</div>
+        </div>
+      )}
+      {emailNote && (
+        <div role="status" className="alert success">
+          <Mail size={16} />
+          <div>{emailNote}</div>
         </div>
       )}
       {audit.error && (

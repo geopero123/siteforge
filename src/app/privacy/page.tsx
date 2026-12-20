@@ -81,6 +81,10 @@ export default function Privacy() {
           <strong>Stripe</strong>: payments, invoices and the billing portal.
         </li>
         <li>
+          <strong>Resend</strong>: sends a report summary to your account
+          email, only when you press “Email me this report”.
+        </li>
+        <li>
           <strong>GitHub</strong> and <strong>OSV.dev</strong>: we download
           public repositories from GitHub, and send package names and versions
           from lockfiles to OSV.dev to check for known vulnerabilities.

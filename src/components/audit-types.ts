@@ -7,6 +7,8 @@ export interface StoredIssue {
 }
 export interface Snapshot {
   workerError?: string | null;
+  // True when the server can email this report to the signed-in user.
+  emailEnabled?: boolean;
   audit: {
     id: string;
     project_id: string;

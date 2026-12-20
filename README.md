@@ -54,6 +54,10 @@ Running audits show a view-only Browser preview with actual Chromium viewport ca
 
 Scores start at 100 in each category the audit can observe: performance, accessibility, SEO, UX, reliability, responsive and security for websites; security, reliability, code and dependencies for repositories; all of them for combined audits. Deduct critical=30, high=15, medium=7, low=2, info=0 multiplied by confidence; round and clamp each category, then average them. Deduplicate before scoring. Resolved and ignored issues are excluded from the current score; the original score remains saved. This is an issue-based risk index, not a Lighthouse score or proof of complete coverage.
 
+## Report email
+
+Finished reports have an "Email me this report" button that sends a summary (score, open findings by severity, the top five findings with their fixes, and a link back) to the signed-in user's own account email through [Resend](https://resend.com). There is no recipient field. Set `RESEND_API_KEY` and `REPORT_EMAIL_FROM` (a sender on a domain verified in Resend) to turn it on; without both, the button is hidden and the endpoint answers 503. Repeat sends of the same report to the same address on the same UTC day share one Resend idempotency key, so they are not sent twice.
+
 ## Repository scanning
 
 Enter `owner/repo`, `owner/repo#branch`, or a `https://github.com/owner/repo` link (a `/tree/<branch>` link selects that branch) on the new-audit form or in Project Detail. Public repositories work without a token. For a private repository, configure a fine-grained read-only `GITHUB_TOKEN`, comma-separated `GITHUB_REPOSITORIES`, and `GITHUB_TOKEN_USER_ID` set to the authorized user's Supabase UUID. The token is never used for another user or an unlisted repository. Everyone else's scans use `GITHUB_PUBLIC_TOKEN` if set, otherwise no token, which GitHub limits to 60 requests an hour per worker. Create `GITHUB_PUBLIC_TOKEN` as a fine-grained token with "Public repositories (read-only)" access only; the worker also refuses to download any repository GitHub reports as private while using it. GitHub OAuth login does not grant repository access.
